@@ -1,0 +1,191 @@
+/* ============================================================
+   parts/tabs-arc.css (версія 2): ЕТАП 3, вкладки півколом
+   у правому нижньому куті сторінки.
+   Працює ПОВЕРХ legacy.css (форма трикутників, контури, наведення).
+   Тут змінюємо лише розташування, орієнтацію й тіні.
+   Залежить від tokens.css (--nn-gap, --nn-side-w, --nn-pad-b ...).
+   ============================================================ */
+
+/* ---------- 1. НАЛАШТУВАННЯ ДУГИ (міняй тут) ---------- */
+:root {
+  /* Центр дуги: відстань від правого й нижнього краю вікна.
+     За замовчуванням це правий нижній кут сторінки, над доком */
+  --arc-cx: calc(var(--nn-gap) + var(--nn-side-w) + 36px);
+  --arc-cy: calc(var(--nn-pad-b) + 36px);
+  --arc-r: 220px;       /* радіус першої дуги */
+  --ring-gap: 66px;     /* крок між дугами, коли вкладок більше семи */
+  --arc-start: 0deg;    /* кут першої вкладки: 0° біля низу, 90° угорі */
+  --arc-step: 15deg;    /* кут між сусідніми вкладками (7 на чверть кола) */
+  --face: 180deg;       /* 180°: вершина дивиться в центр дуги, 0°: назовні */
+
+  /* КАЛІБРУВАННЯ (якщо дуга зміщена): додатні числа піднімають дугу (y)
+     або відсувають її від правого краю (x) */
+  --arc-fix-x: 0px;
+  --arc-fix-y: var(--nn-dock-fix, 0px);
+
+  --push: 0px;          /* сусіди більше не відсуваються при наведенні */
+}
+
+/* ---------- 2. СЛОТИ: номер вкладки на дузі (--arc-i) і номер дуги (--arc-ring) ----------
+   ":nth-child(k of .tabbrowser-tab)" рахує ЛИШЕ справжні вкладки й ігнорує
+   сторонні вузли між ними. 28 слотів = 4 дуги по 7 вкладок.
+   Закріплені вкладки лежать в іншому контейнері: на цей етап їх відкріпи */
+.tabbrowser-tab:nth-child(1 of .tabbrowser-tab)  { --arc-i: 0; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(2 of .tabbrowser-tab)  { --arc-i: 1; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(3 of .tabbrowser-tab)  { --arc-i: 2; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(4 of .tabbrowser-tab)  { --arc-i: 3; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(5 of .tabbrowser-tab)  { --arc-i: 4; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(6 of .tabbrowser-tab)  { --arc-i: 5; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(7 of .tabbrowser-tab)  { --arc-i: 6; --arc-ring: 0; }
+.tabbrowser-tab:nth-child(8 of .tabbrowser-tab)  { --arc-i: 0; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(9 of .tabbrowser-tab)  { --arc-i: 1; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(10 of .tabbrowser-tab) { --arc-i: 2; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(11 of .tabbrowser-tab) { --arc-i: 3; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(12 of .tabbrowser-tab) { --arc-i: 4; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(13 of .tabbrowser-tab) { --arc-i: 5; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(14 of .tabbrowser-tab) { --arc-i: 6; --arc-ring: 1; }
+.tabbrowser-tab:nth-child(15 of .tabbrowser-tab) { --arc-i: 0; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(16 of .tabbrowser-tab) { --arc-i: 1; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(17 of .tabbrowser-tab) { --arc-i: 2; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(18 of .tabbrowser-tab) { --arc-i: 3; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(19 of .tabbrowser-tab) { --arc-i: 4; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(20 of .tabbrowser-tab) { --arc-i: 5; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(21 of .tabbrowser-tab) { --arc-i: 6; --arc-ring: 2; }
+.tabbrowser-tab:nth-child(22 of .tabbrowser-tab) { --arc-i: 0; --arc-ring: 3; }
+.tabbrowser-tab:nth-child(23 of .tabbrowser-tab) { --arc-i: 1; --arc-ring: 3; }
+.tabbrowser-tab:nth-child(24 of .tabbrowser-tab) { --arc-i: 2; --arc-ring: 3; }
+.tabbrowser-tab:nth-child(25 of .tabbrowser-tab) { --arc-i: 3; --arc-ring: 3; }
+.tabbrowser-tab:nth-child(26 of .tabbrowser-tab) { --arc-i: 4; --arc-ring: 3; }
+.tabbrowser-tab:nth-child(27 of .tabbrowser-tab) { --arc-i: 5; --arc-ring: 3; }
+.tabbrowser-tab:nth-child(28 of .tabbrowser-tab) { --arc-i: 6; --arc-ring: 3; }
+
+/* ---------- 3. ВКЛАДКА: вільна плашка на дузі ----------
+   a = кут, rad = радіус. Центр вкладки = центр дуги + rad·(cos a, sin a).
+   Розмір плашки (--tab-size) і форма беруться з legacy.css.
+   Вкладки понад 28 збираються в кінці зовнішньої дуги (fallback у var) */
+.tabbrowser-tab {
+  --arc-a:   calc(var(--arc-start) + var(--arc-i, 6) * var(--arc-step));
+  --arc-rad: calc(var(--arc-r) + var(--arc-ring, 3) * var(--ring-gap));
+  position: fixed !important;
+  left: auto !important;
+  top: auto !important;
+  right:  calc(var(--arc-cx) + var(--arc-fix-x) + var(--arc-rad) * cos(var(--arc-a)) - var(--tab-size) / 2) !important;
+  bottom: calc(var(--arc-cy) + var(--arc-fix-y) + var(--arc-rad) * sin(var(--arc-a)) - var(--tab-size) / 2) !important;
+  margin: 0 !important;
+  /* орієнтація: вершина трикутника до центру дуги */
+  rotate: calc(var(--arc-a) + var(--face));
+  /* тінь симетрична (без зсуву): вкладка повернута, зсув дивився б у різні боки */
+  filter: drop-shadow(0 0 7px var(--tab-shadow-soft));
+  /* вкладки плавно переїжджають із пружним «перельотом» */
+  transition: right .45s var(--nn-ease-spring), bottom .45s var(--nn-ease-spring),
+              translate .3s ease, filter .3s ease;
+}
+.tabbrowser-tab:first-child { margin-top: 0 !important; }   /* скасовуємо відступ зигзаг-стопки */
+.tabbrowser-tab:hover {
+  filter: drop-shadow(0 0 14px var(--nn-glow-coral)) drop-shadow(0 0 4px var(--tab-shadow-soft));
+}
+
+/* ---------- 4. УСІ ТРИКУТНИКИ ОДНАКОВІ (◀), без зигзагу ----------
+   Орієнтує їх повертання вкладки (rotate вище), а не парність.
+   Перевизначаємо форми й центри масштабування, які legacy.css
+   задавав окремо для парних вкладок */
+.tabbrowser-tab:nth-child(n) {
+  --shape: polygon(0% 50%, 50% 25%, 100% 0%, 100% 50%, 100% 100%, 50% 75%);
+  --m1: polygon(0% 50%, 25% 0%, 100% 0%, 100% 50%, 100% 100%, 25% 100%);
+  --m2: polygon(0% 50%, 8% 18%, 100% 0%, 100% 50%, 100% 100%, 8% 82%);
+  --m3: polygon(0% 50%, 30% 5%, 100% 0%, 100% 50%, 100% 100%, 12% 85%);
+}
+.tabbrowser-tab:nth-child(n) .tab-background { transform-origin: 69.1% 50%; }
+
+/* Іконка: стоїть у найширшій точці трикутника й завжди пряма
+   (скасовуємо поворот вкладки зворотним поворотом) */
+.tabbrowser-tab:nth-child(n) .tab-content {
+  translate: calc(var(--tab-size) * 0.191) 0;
+  rotate: calc(-1 * (var(--arc-a) + var(--face)));
+}
+
+/* ---------- 5. СМУЖКА ВКЛАДОК ЗГОРНУТА, БАТЬКИ БЕЗ ОБРІЗАННЯ ---------- */
+#TabsToolbar {
+  min-height: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: none !important;
+  overflow: visible !important;
+}
+/* Батьки вкладок: без обрізання й без власної системи координат */
+#navigator-toolbox,
+#titlebar,
+#TabsToolbar,
+#TabsToolbar-customization-target,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox {
+  contain: none !important;
+  transform: none !important;
+  filter: none !important;
+  overflow: visible !important;
+}
+
+/* ---------- 6. КНОПКА «НОВА ВКЛАДКА» = ХАБ У ЦЕНТРІ ДУГИ ---------- */
+#tabs-newtab-button,
+#new-tab-button {
+  position: fixed !important;
+  right:  calc(var(--arc-cx) + var(--arc-fix-x) - 20px) !important;
+  bottom: calc(var(--arc-cy) + var(--arc-fix-y) - 20px) !important;
+  left: auto !important;
+  top: auto !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  z-index: 70 !important;
+  background: var(--nn-bg2) !important;
+  box-shadow: var(--nn-raised) !important;
+  border-radius: 0 !important;
+  color: var(--nn-coral) !important;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px),
+                     calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+#tabs-newtab-button:hover,
+#new-tab-button:hover {
+  box-shadow: var(--nn-raised), inset 0 0 0 1px var(--nn-coral) !important;
+}
+
+/* ---------- ДІАГНОСТИКА (розкоментуй, якщо щось не так) ----------
+   Салатова рамка навколо кожної вкладки + зелене число: порядковий номер
+   справжньої вкладки. Якщо числа йдуть 1, 2, 3, 4, слоти спрацювали. Якщо
+   вкладки стоять не там, де треба, скинь мені скрін.*/
+.tabbrowser-tab { outline: 1px dashed lime !important; }
+#tabbrowser-arrowscrollbox { counter-reset: nn-tab; }
+.tabbrowser-tab { counter-increment: nn-tab; }
+.tabbrowser-tab .tab-content::after {
+  content: counter(nn-tab);
+  position: absolute;
+  color: lime;
+  font: bold 14px monospace;
+}
+
+/* ============================================================
+   ДІАГНОСТИКА (тимчасово, потім видалимо):
+   Показуємо ВСІ елементи .tabbrowser-tab, навіть приховані, і нумеруємо
+   їх у порядку DOM.  зелений номер = звичайна,
+   червоний = має атрибут hidden, синій = закріплена
+   ============================================================ */
+.tabbrowser-tab {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  outline: 1px dashed lime !important;
+}
+#tabbrowser-arrowscrollbox { counter-reset: nn-tab; }
+.tabbrowser-tab { counter-increment: nn-tab; }
+.tabbrowser-tab .tab-content::after {
+  content: counter(nn-tab);
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 99;
+  color: lime;
+  font: bold 14px monospace;
+}
+.tabbrowser-tab[hidden] .tab-content::after  { color: red; }
+.tabbrowser-tab[pinned] .tab-content::after  { color: dodgerblue; }
