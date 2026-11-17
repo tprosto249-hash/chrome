@@ -1,0 +1,44 @@
+/* ============================================================
+   parts/type.css: ЕТАП 4A, типографіка
+   Лише системні шрифти (нічого не вантажимо з мережі).
+   Змінні --nn-font використовує весь інтерфейс (wolf-ui.css та інші),
+   тому достатньо перевизначити їх тут.
+   ============================================================ */
+:root {
+  /* Основний шрифт: DIN-подібний Bahnschrift (Windows 10/11),
+     далі запасні, якщо його нема */
+  --nn-font: "Bahnschrift", "Segoe UI", "Tahoma", system-ui, sans-serif;
+  /* Моноширинний «показ приладу» */
+  --nn-font-mono: "Cascadia Mono", "Consolas", "Lucida Console", monospace;
+}
+
+/* Підписи під кнопками дока: капс і розрідженість */
+:is(#back-button, #forward-button, #reload-button, #stop-button,
+    #home-button, #downloads-button, #PanelUI-menu-button)::after {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Адресний рядок: моноширинний, як табло приладу */
+#urlbar-input {
+  font-family: var(--nn-font-mono) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.02em;
+}
+
+/* Верхній рядок-заголовок: ширший трекінг */
+#navigator-toolbox::before {
+  letter-spacing: 0.2em;
+}
+
+/* ---------- ПО ЖАЛАННЮ: власний шрифт-файл (локально, без мережі) ----------
+   1) завантаж шрифт з відкритою ліцензією (наприклад Share Tech Mono,
+      Orbitron або Silkscreen) і поклади файл у chrome/fonts/
+   2) розкоментуй і підстав ім'я файлу
+@font-face {
+  font-family: "NN Display";
+  src: url("../fonts/YourFont.woff2") format("woff2");
+}
+:root { --nn-font: "NN Display", "Bahnschrift", "Segoe UI", sans-serif; }
+*/
