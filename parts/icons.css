@@ -1,0 +1,85 @@
+/* ============================================================
+   parts/icons.css: ЕТАП 4B, піксельні іконки (ретро Netscape)
+   Кожна іконка це вбудоване SVG 16×16 (нічого не вантажимо з мережі).
+   Основний колір = context-fill (беремо з --nn-ico-main), акцент =
+   context-stroke (беремо з --nn-ico-accent).
+   Накладається ПОВЕРХ стандартних іконок Firefox.
+   ============================================================ */
+
+:root {
+  --nn-ico-size:   32px;               /* 16px або 32px дають ідеально чіткі пікселі */
+  --nn-ico-main:   var(--nn-text);     /* основний колір іконок */
+  --nn-ico-accent: var(--nn-coral);    /* акцентний колір */
+
+  /* НАЗАД: стрілка вліво з коралловим наконечником */
+  --nn-ico-back: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M2 8l6-6v4h6v4H8v4z'/><path fill='context-stroke' d='M2 7h2v2H2z'/></svg>");
+  /* ВПЕРЕД */
+  --nn-ico-fwd: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M14 8l-6-6v4H2v4h6v4z'/><path fill='context-stroke' d='M12 7h2v2h-2z'/></svg>");
+  /* ОНОВИТИ: кільце зі стрілкою */
+  --nn-ico-reload: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><g transform='translate(0 1)'><path fill='context-fill' d='M6 3h4v1H6zM4 4h2v1H4zM3 5h1v5H3zM4 10h2v1H4zM6 11h4v1H6zM10 10h2v1h-2zM12 7h1v3h-1z'/><path fill='context-stroke' d='M10 1h1v1h-1zM10 2h2v1h-2zM10 3h3v1h-3zM10 4h2v1h-2zM10 5h1v1h-1z'/></g></svg>");
+  /* ЗУПИНИТИ: хрестик */
+  --nn-ico-stop: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M3 5l2-2 3 3 3-3 2 2-3 3 3 3-2 2-3-3-3 3-2-2 3-3z'/><path fill='context-stroke' d='M7 7h2v2H7z'/></svg>");
+  /* ДОДІМ: будиночок з коралловими дверима */
+  --nn-ico-home: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M8 2l7 6h-2v6H9v-4H7v4H3V8H1z'/><path fill='context-stroke' d='M7 10h2v4H7z'/></svg>");
+  /* ІСТОРІЯ: годинник зі стрілками */
+  --nn-ico-history: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' fill-rule='evenodd' d='M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zM5 4v1H4v6h1v1h6v-1h1V5h-1V4z'/><path fill='context-stroke' d='M7 5h2v4h3v2H7z'/></svg>");
+  /* ЗАВАНТАЖЕННЯ: стрілка вниз у лоток */
+  --nn-ico-down: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M2 12h12v2H2z'/><path fill='context-stroke' d='M7 2h2v6h3l-4 4-4-4h3z'/></svg>");
+  /* МЕНЮ: три смужки, середня коралова */
+  --nn-ico-menu: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M2 3h12v2H2zM2 11h12v2H2z'/><path fill='context-stroke' d='M2 7h12v2H2z'/></svg>");
+  /* РОЗШИРЕННЯ: блок-«пазл» */
+  --nn-ico-ext: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' d='M3 5h4V3h2v2h3v3h2v2h-2v4H3z'/><path fill='context-stroke' d='M5 7h2v2H5z'/></svg>");
+  /* ПОШУК НА СТОРІНЦІ: лупа */
+  --nn-ico-find: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' fill-rule='evenodd' d='M2 2h9v9H2zM4 4v5h5V4z'/><path fill='context-stroke' d='M10 10h2v2h-2zM12 12h2v2h-2z'/></svg>");
+  /* НОВА ВКЛАДКА: плюс */
+  --nn-ico-newtab: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-stroke' d='M7 2h2v5h5v2H9v5H7V9H2V7h5z'/></svg>");
+  /* ПРИВАТНИЙ РЕЖИМ: маска */
+  --nn-ico-private: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='context-fill' fill-rule='evenodd' d='M2 4h12v5l-2 3H4L2 9zM4 6h3v2H4zM9 6h3v2H9z'/><path fill='context-stroke' d='M5 7h1v1H5zM10 7h1v1h-1z'/></svg>");
+}
+
+/* ---------- Спільні налаштування: розмір, колір, чіткі пікселі ----------
+   Лише для кнопок із переліку (іконки розширень, як uBlock, не чіпаємо) */
+:is(#back-button, #forward-button, #reload-button, #stop-button, #home-button,
+    #history-panelmenu, #downloads-button, #unified-extensions-button,
+    #PanelUI-menu-button, #find-button, #privatebrowsing-button,
+    #new-tab-button, #tabs-newtab-button, #vertical-tabs-newtab-button) .toolbarbutton-icon {
+  -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
+  fill: var(--nn-ico-main) !important;
+  stroke: var(--nn-ico-accent) !important;
+  width: var(--nn-ico-size) !important;
+  height: var(--nn-ico-size) !important;
+  image-rendering: pixelated;
+}
+
+/* ---------- Підстановка іконок ---------- */
+#back-button               { list-style-image: var(--nn-ico-back)    !important; }
+#forward-button            { list-style-image: var(--nn-ico-fwd)     !important; }
+#reload-button             { list-style-image: var(--nn-ico-reload)  !important; }
+#stop-button               { list-style-image: var(--nn-ico-stop)    !important; }
+#home-button               { list-style-image: var(--nn-ico-home)    !important; }
+#history-panelmenu         { list-style-image: var(--nn-ico-history) !important; }
+#downloads-button          { list-style-image: var(--nn-ico-down)    !important; }
+#unified-extensions-button { list-style-image: var(--nn-ico-ext)     !important; }
+#PanelUI-menu-button       { list-style-image: var(--nn-ico-menu)    !important; }
+#find-button               { list-style-image: var(--nn-ico-find)    !important; }
+#privatebrowsing-button    { list-style-image: var(--nn-ico-private) !important; }
+#new-tab-button,
+#tabs-newtab-button,
+#vertical-tabs-newtab-button { list-style-image: var(--nn-ico-newtab) !important; }
+
+/* Кнопка завантажень має власну будову (індикатор): пробуємо й там.
+   Якщо іконка задвоїлась або не змінилась, скажи, і підженемо */
+#downloads-indicator-icon {
+  -moz-context-properties: fill, stroke !important;
+  fill: var(--nn-ico-main) !important;
+  stroke: var(--nn-ico-accent) !important;
+  background: var(--nn-ico-down) center / var(--nn-ico-size) var(--nn-ico-size) no-repeat !important;
+  image-rendering: pixelated;
+}
+
+/* Під мишкою іконка світлішає */
+:is(#back-button, #forward-button, #reload-button, #stop-button, #home-button,
+    #history-panelmenu, #downloads-button, #unified-extensions-button,
+    #PanelUI-menu-button, #find-button, #privatebrowsing-button):hover .toolbarbutton-icon {
+  fill: #fff !important;
+}
